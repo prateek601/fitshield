@@ -1,0 +1,530 @@
+.page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  text-align: left;
+}
+
+.adminHeader {
+  margin-bottom: 1.25rem;
+}
+
+.adminEyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fs-accent);
+}
+
+.adminTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--fs-text);
+}
+
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  box-shadow: var(--fs-shadow);
+}
+
+.statusBarMain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+}
+
+.statusLabel {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fs-muted);
+  margin-bottom: 0.125rem;
+}
+
+.statusValue {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fs-text);
+  font-family: var(--fs-mono);
+}
+
+.statusPill {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #92400e;
+  background: #fef3c7;
+  border-radius: 999px;
+}
+
+.statusPillSent {
+  color: var(--fs-success-text);
+  background: var(--fs-success-bg);
+}
+
+.sentBanner {
+  margin-bottom: 1rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--fs-success-text);
+  background: var(--fs-success-bg);
+  border-radius: 8px;
+}
+
+.errorBanner,
+.error {
+  color: var(--fs-danger);
+  font-size: 0.875rem;
+}
+
+.errorBanner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border-radius: 8px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.panelHeading {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fs-text);
+}
+
+.ocrPanel,
+.dishPanel {
+  padding: 1rem 1.25rem;
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  min-height: 320px;
+}
+
+.ocrText {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  font-family: var(--fs-mono);
+  color: var(--fs-text);
+  background: var(--fs-surface-raised);
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.menuImage {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+}
+
+.dishPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.dishList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.dishCard {
+  padding: 1rem;
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  background: var(--fs-bg);
+}
+
+.dishCardEditing {
+  border-color: var(--fs-accent);
+  box-shadow: 0 0 0 3px var(--fs-accent-soft);
+}
+
+.dishCardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.dishName {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--fs-text);
+}
+
+.dishBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.editedBadge {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #1e40af;
+  background: #dbeafe;
+  border-radius: 4px;
+}
+
+.confidenceBadge {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.confidence_high {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.confidence_medium {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.confidence_low {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.dishField {
+  margin-bottom: 0.625rem;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fs-muted);
+  margin-bottom: 0.25rem;
+}
+
+.fieldValue {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--fs-text);
+}
+
+.dishInput,
+.dishInputTitle,
+.dishTextarea,
+.nutritionInput {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--fs-text);
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border-strong);
+  border-radius: 6px;
+}
+
+.dishInputTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.dishTextarea {
+  resize: vertical;
+  min-height: 3rem;
+}
+
+.nutritionRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: var(--fs-surface);
+  border-radius: 8px;
+  border: 1px solid var(--fs-border);
+}
+
+.nutritionCell {
+  text-align: center;
+}
+
+.nutritionLabel {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--fs-muted);
+  margin-bottom: 0.25rem;
+}
+
+.nutritionValue {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nutritionInput {
+  text-align: center;
+  padding: 0.375rem;
+}
+
+.dishMetaRow {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.tag {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  background: var(--fs-surface-raised);
+  border: 1px solid var(--fs-border);
+  border-radius: 4px;
+  color: var(--fs-text);
+}
+
+.dishActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--fs-border);
+}
+
+.btnPrimary,
+.btnSecondary,
+.btnDanger,
+.btnSend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btnPrimary {
+  color: #fff;
+  background: var(--fs-accent);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--fs-accent-hover);
+}
+
+.btnSecondary {
+  color: var(--fs-text);
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border-strong);
+}
+
+.btnDanger {
+  color: #fff;
+  background: var(--fs-danger);
+}
+
+.btnSend {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--fs-accent);
+}
+
+.btnSend:disabled,
+.btnPrimary:disabled,
+.btnSecondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.sendDialog,
+.deleteDialog {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.75rem;
+  background: var(--fs-surface);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.sendDialogTitle {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--fs-text);
+}
+
+.sendDialogDesc {
+  margin: 0 0 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--fs-muted);
+}
+
+.sendDialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinnerDark {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--fs-border);
+  border-top-color: var(--fs-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--fs-surface-raised) 25%,
+    var(--fs-border) 50%,
+    var(--fs-surface-raised) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+.skeletonBar {
+  height: 72px;
+  margin-bottom: 1.25rem;
+}
+
+.skeletonPanel {
+  min-height: 400px;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skeletonCard {
+  height: 140px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+
+  .dishList {
+    max-height: none;
+  }
+
+  .ocrText {
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nutritionRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statusBarMain {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
