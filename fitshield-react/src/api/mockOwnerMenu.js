@@ -1,4 +1,5 @@
 import { createEmptyDish } from '../data/jobReviewContract'
+import { snapshotOwnerVersion } from './mockFinalReview'
 import { cloneJob, ensureOwnerFields, getOrSeedJob } from './jobStore'
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -60,7 +61,7 @@ export async function removeOwnerDish(dishId) {
 export async function submitOwnerMenu() {
   await delay(1500)
   const job = getOwnerJob()
-  job.owner_status = 'submitted_final'
+  snapshotOwnerVersion(job)
   job.status = 'submitted_final'
   return cloneJob(job)
 }

@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import AdminReviewPanel from './panels/admin/AdminReviewPanel'
+import FinalReviewPanel from './panels/admin-final/FinalReviewPanel'
 import OnboardingPanel from './panels/onboarding/OnboardingPanel'
 import OwnerMenuPanel from './panels/owner/OwnerMenuPanel'
 import './App.css'
@@ -12,6 +13,7 @@ function App() {
           <Route path="/" element={<Navigate to="/onboarding" replace />} />
           <Route path="/onboarding" element={<OnboardingPanel />} />
           <Route path="/admin/review/:jobId" element={<AdminReviewPanel />} />
+          <Route path="/admin/final/:jobId" element={<FinalReviewPanel />} />
           <Route path="/dashboard/menu" element={<OwnerMenuPanel />} />
         </Routes>
       </div>

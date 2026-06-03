@@ -1,4 +1,5 @@
 import { createEmptyDish } from '../data/jobReviewContract'
+import { snapshotFitshieldVersion } from './mockFinalReview'
 import { cloneJob, getOrSeedJob } from './jobStore'
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -51,6 +52,7 @@ export async function deleteDish(jobId, dishId) {
 export async function sendToOwner(jobId) {
   await delay(1200)
   const job = getOrSeedJob(jobId)
+  snapshotFitshieldVersion(job)
   job.status = 'sent_to_owner'
   return cloneJob(job)
 }
