@@ -8,6 +8,7 @@ import '../utils/change_summary.dart';
 import '../utils/review_progress.dart';
 import '../widgets/dish_card.dart';
 import '../widgets/shimmer_placeholder.dart';
+import '../widgets/submit_review_fab.dart';
 
 class OwnerMenuScreen extends StatefulWidget {
   const OwnerMenuScreen({super.key});
@@ -234,12 +235,9 @@ class _OwnerMenuScreenState extends State<OwnerMenuScreen> {
       floatingActionButton: ListenableBuilder(
         listenable: progress,
         builder: (context, _) {
-          return FloatingActionButton.extended(
-            onPressed: progress.allReviewed ? _submit : null,
-            backgroundColor: AppColors.accent,
-            disabledElevation: 0,
-            icon: const Icon(Icons.send),
-            label: const Text('Submit for review'),
+          return SubmitReviewFab(
+            enabled: progress.allReviewed,
+            onSubmit: _submit,
           );
         },
       ),
