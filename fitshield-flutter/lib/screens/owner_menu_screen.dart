@@ -77,10 +77,10 @@ class _OwnerMenuScreenState extends State<OwnerMenuScreen> {
 
   void _updateDish(Dish updated) {
     if (!mounted) return;
+    final index = _job!.dishes.indexWhere((d) => d.dishId == updated.dishId);
+    if (index < 0) return;
     setState(() {
-      final list = _job!.dishes;
-      final i = list.indexWhere((d) => d.dishId == updated.dishId);
-      if (i >= 0) list[i] = updated;
+      _job!.dishes[index] = updated;
     });
   }
 
@@ -221,7 +221,7 @@ class _OwnerMenuScreenState extends State<OwnerMenuScreen> {
               itemBuilder: (context, index) {
                 final dish = job.dishes[index];
                 return DishCard(
-                  key: ValueKey(dish.dishId),
+                  key: ValueKey('dish_${dish.dishId}'),
                   dish: dish,
                   reviewProgress: progress,
                   onDishUpdated: _updateDish,

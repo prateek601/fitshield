@@ -5,7 +5,7 @@ import '../theme/app_theme.dart';
 import '../utils/review_progress.dart';
 import 'edit_dish_bottom_sheet.dart';
 
-/// One dish row — owns reviewed / edited display state.
+/// One dish row — reviewed state lives on [ReviewProgress], not local flags.
 class DishCard extends StatefulWidget {
   const DishCard({
     super.key,
@@ -22,132 +22,126 @@ class DishCard extends StatefulWidget {
   State<DishCard> createState() => DishCardState();
 }
 
-class DishCardState extends State<DishCard> {
-  bool _reviewed = false;
-  bool _edited = false;
-
+class DishCardState extends State<DishCard>
+    with AutomaticKeepAliveClientMixin {
   @override
-  void initState() {
-    super.initState();
-    _edited = widget.dish.editedByOwner;
-  }
-
-  @override
-  void didUpdateWidget(covariant DishCard oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.dish.editedByOwner != widget.dish.editedByOwner) {
-      _edited = widget.dish.editedByOwner;
-    }
-  }
+  bool get wantKeepAlive => true;
 
   Future<void> _onTap() async {
-    if (!_reviewed) {
-      if (!mounted) return;
-      setState(() => _reviewed = true);
-      widget.reviewProgress.markReviewed(widget.dish.dishId);
-    }
+    widget.reviewProgress.markReviewed(widget.dish.dishId);
 
     await EditDishBottomSheet.show(
       context,
       dish: widget.dish,
-      onSaved: (updated) {
-        if (!mounted) return;
-        setState(() {
-          _edited = true;
-        });
-        widget.onDishUpdated(updated);
-      },
+      onSaved: widget.onDishUpdated,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final d = widget.dish;
-    final opacity = _reviewed ? 1.0 : 0.55;
+    super.build(context);
 
-    return Opacity(
-      opacity: opacity,
-      child: Card(
-        margin: const EdgeInsets.only(bottom: 10),
-        child: InkWell(
-          onTap: _onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+    return ListenableBuilder(
+      listenable: widget.reviewProgress,
+      builder: (context, _) {
+        final d = widget.dish;
+        final reviewed =
+            widget.reviewProgress.isReviewed(widget.dish.dishId);
+        final showModified = d.editedByOwner;
+
+        return Opacity(
+          opacity: reviewed ? 1.0 : 0.55,
+          child: Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: InkWell(
+              onTap: _onTap,
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      _reviewed ? Icons.check_circle : Icons.circle_outlined,
-                      color: _reviewed ? AppColors.accent : AppColors.muted,
-                      size: 22,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        d.name,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                    Row(
+                      children: [
+                        Icon(
+                          reviewed
+                              ? Icons.check_circle
+                              : Icons.circle_outlined,
+                          color: reviewed
+                              ? AppColors.accent
+                              : AppColors.muted,
+                          size: 22,
                         ),
-                      ),
-                    ),
-                    if (_edited)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFDBEAFE),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: const Text(
-                          'Modified',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF1E40AF),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            d.name,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
+                        if (showModified)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDBEAFE),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: const Text(
+                              'Modified',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF1E40AF),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Ingredients: ${d.ingredients.join(', ')}',
+                      style:
+                          const TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '₹${d.price} · Qty ${d.qty}',
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                    if (d.tags.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: d.tags
+                            .map(
+                              (t) => Chip(
+                                label: Text(
+                                  t,
+                                  style: const TextStyle(fontSize: 11),
+                                ),
+                                visualDensity: VisualDensity.compact,
+                                padding: EdgeInsets.zero,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                              ),
+                            )
+                            .toList(),
                       ),
+                    ],
                   ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  'Ingredients: ${d.ingredients.join(', ')}',
-                  style: const TextStyle(fontSize: 13, color: AppColors.muted),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '₹${d.price} · Qty ${d.qty}',
-                  style: const TextStyle(fontSize: 14),
-                ),
-                if (d.tags.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    children: d.tags
-                        .map(
-                          (t) => Chip(
-                            label: Text(t, style: const TextStyle(fontSize: 11)),
-                            visualDensity: VisualDensity.compact,
-                            padding: EdgeInsets.zero,
-                            materialTapTargetSize:
-                                MaterialTapTargetSize.shrinkWrap,
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

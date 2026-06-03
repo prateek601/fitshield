@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../api/mock_owner_menu_api.dart';
 import '../models/dish_models.dart';
 import '../theme/app_theme.dart';
+import '../utils/dish_equals.dart';
 
 class EditDishBottomSheet extends StatefulWidget {
   const EditDishBottomSheet({
@@ -67,22 +68,30 @@ class _EditDishBottomSheetState extends State<EditDishBottomSheet> {
   }
 
   Future<void> _save() async {
+    final updates = {
+      'name': _name.text.trim(),
+      'ingredients': _ingredients.text
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList(),
+      'price': int.tryParse(_price.text) ?? widget.dish.price,
+      'qty': int.tryParse(_qty.text) ?? widget.dish.qty,
+      'description': _description.text.trim(),
+      'tags': widget.dish.tags,
+    };
+
+    if (!dishFieldsChanged(widget.dish, updates)) {
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      return;
+    }
+
     setState(() => _saving = true);
     try {
       final updated = await MockOwnerMenuApi.patchDish(
         widget.dish.dishId,
-        {
-          'name': _name.text.trim(),
-          'ingredients': _ingredients.text
-              .split(',')
-              .map((s) => s.trim())
-              .where((s) => s.isNotEmpty)
-              .toList(),
-          'price': int.tryParse(_price.text) ?? widget.dish.price,
-          'qty': int.tryParse(_qty.text) ?? widget.dish.qty,
-          'description': _description.text.trim(),
-          'tags': widget.dish.tags,
-        },
+        updates,
       );
       if (!mounted) return;
       widget.onSaved(updated);

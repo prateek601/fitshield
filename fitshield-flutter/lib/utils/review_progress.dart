@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Tracks dish review progress; FAB listens via [ListenableBuilder].
+/// Single source of truth for which dishes were opened/reviewed.
 class ReviewProgress extends ChangeNotifier {
   ReviewProgress(this.totalDishes);
 
@@ -14,6 +14,8 @@ class ReviewProgress extends ChangeNotifier {
 
   bool get allReviewed =>
       totalDishes > 0 && reviewedCount >= totalDishes;
+
+  bool isReviewed(String dishId) => _reviewedIds.contains(dishId);
 
   void markReviewed(String dishId) {
     if (_reviewedIds.add(dishId)) {

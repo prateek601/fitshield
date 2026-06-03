@@ -1,5 +1,6 @@
 import '../data/mock_job_data.dart';
 import '../models/dish_models.dart';
+import '../utils/dish_equals.dart';
 
 /// Mock owner menu API — mirrors `fitshield-react/src/api/mockOwnerMenu.js`.
 class MockOwnerMenuApi {
@@ -35,6 +36,7 @@ class MockOwnerMenuApi {
     if (index == -1) throw Exception('Dish not found');
 
     final current = job.dishes[index];
+    final changed = dishFieldsChanged(current, updates);
     job.dishes[index] = current.copyWith(
       name: updates['name'] as String?,
       ingredients: updates['ingredients'] != null
@@ -45,9 +47,9 @@ class MockOwnerMenuApi {
       description: updates['description'] as String?,
       tags:
           updates['tags'] != null ? List<String>.from(updates['tags'] as List) : null,
-      editedByOwner: true,
+      editedByOwner: changed ? true : current.editedByOwner,
     );
-    return job.dishes[index];
+    return _cloneDish(job.dishes[index]);
   }
 
   static Future<OwnerMenuJob> submitMenu() async {
@@ -58,19 +60,17 @@ class MockOwnerMenuApi {
     return _cloneJob(job);
   }
 
+  static Dish _cloneDish(Dish d) => d.copyWith(
+        ingredients: List.from(d.ingredients),
+        tags: List.from(d.tags),
+      );
+
   static OwnerMenuJob _cloneJob(OwnerMenuJob job) => OwnerMenuJob(
         jobId: job.jobId,
         restaurant: job.restaurant,
         status: job.status,
         submittedAt: job.submittedAt,
-        dishes: job.dishes
-            .map(
-              (d) => d.copyWith(
-                ingredients: List.from(d.ingredients),
-                tags: List.from(d.tags),
-              ),
-            )
-            .toList(),
+        dishes: job.dishes.map(_cloneDish).toList(),
         ownerStatus: job.ownerStatus,
       );
 }
