@@ -1,29 +1,7 @@
-import {
-  MOCK_JOB_REVIEW,
-  createEmptyDish,
-} from '../data/jobReviewContract'
+import { createEmptyDish } from '../data/jobReviewContract'
+import { cloneJob, getOrSeedJob } from './jobStore'
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-
-const jobs = new Map()
-
-function cloneJob(job) {
-  return JSON.parse(JSON.stringify(job))
-}
-
-function getOrSeedJob(jobId) {
-  if (!jobs.has(jobId)) {
-    const seed =
-      jobId === MOCK_JOB_REVIEW.job_id
-        ? cloneJob(MOCK_JOB_REVIEW)
-        : {
-            ...cloneJob(MOCK_JOB_REVIEW),
-            job_id: jobId,
-          }
-    jobs.set(jobId, seed)
-  }
-  return jobs.get(jobId)
-}
 
 export async function fetchJobReview(jobId) {
   await delay(900)

@@ -32,6 +32,7 @@
  * @property {string[]} tags
  * @property {number} ocr_confidence
  * @property {boolean} edited_by_admin
+ * @property {boolean} [edited_by_owner]
  */
 
 /**
@@ -89,6 +90,7 @@ DESSERTS
       tags: ['vegetarian', 'starter'],
       ocr_confidence: 0.91,
       edited_by_admin: false,
+      edited_by_owner: false,
     },
     {
       dish_id: 'd2',
@@ -101,6 +103,7 @@ DESSERTS
       tags: ['non-vegetarian', 'starter'],
       ocr_confidence: 0.88,
       edited_by_admin: false,
+      edited_by_owner: false,
     },
     {
       dish_id: 'd3',
