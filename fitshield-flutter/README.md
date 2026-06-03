@@ -8,7 +8,7 @@ Flutter 3.x owner app: **Step 1** (menu upload + countdown) and **Step 3** (revi
 |------|----------------|
 | Flutter 3.x, iOS/Android | Default `flutter create` targets |
 | State | `setState` only (no Riverpod / Bloc / GetX) |
-| HTTP | `http` in `pubspec.yaml` for live APIs later; mocks use `Future.delayed` (same as React) |
+| HTTP | `dart:http` when live APIs are added; mocks use `Future.delayed` only (same as React) |
 | Navigation | `Navigator` + custom `FadeScalePageRoute` |
 | File pick | `file_picker` (PDF + images) |
 | Countdown | `Timer.periodic` in `StatefulWidget` |
